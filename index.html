@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>snApps — Independent Mobile Apps &amp; Games</title>
+  <meta name="description" content="snApps is an independent mobile application and game development studio based in Istanbul, Turkey." />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-border: #1f2937;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #7dd3fc;
+      --button-text: #0b1120;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--surface-border);
+      padding: 20px 0;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .hero {
+      padding: 88px 0 72px;
+      border-bottom: 1px solid var(--surface-border);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      background-color: rgba(56, 189, 248, 0.08);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      max-width: 720px;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 620px;
+      margin-bottom: 32px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: var(--button-text);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--surface-border);
+      color: var(--text);
+      background-color: var(--surface);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--muted);
+    }
+
+    section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--surface-border);
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .section-lead {
+      color: var(--muted);
+      max-width: 620px;
+      margin-bottom: 32px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .about-box {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .about-meta {
+      background-color: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--surface-border);
+      font-size: 0.92rem;
+      gap: 12px;
+    }
+
+    .meta-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .meta-label {
+      color: var(--muted);
+    }
+
+    .contact-card {
+      background-color: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: 12px;
+      padding: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .contact-card p {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-top: 6px;
+    }
+
+    footer {
+      padding: 32px 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 760px) {
+      .grid,
+      .about-box {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 64px 0 48px;
+      }
+
+      .nav-links {
+        gap: 16px;
+      }
+
+      .contact-card {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">sn<span>Apps</span></a>
+      <ul class="nav-links">
+        <li><a href="#focus">Focus</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="hero">
+        <div class="badge">Independent Software Studio</div>
+        <h1>Building focused mobile apps and interactive games.</h1>
+        <p>
+          snApps is an independent development studio based in Istanbul, Turkey.
+          We design and build clean consumer mobile applications, games, and
+          practical AI-assisted product experiences for global audiences.
+        </p>
+        <div class="actions">
+          <a href="mailto:iletisim@snappsdev.me" class="btn-primary">Contact Studio</a>
+          <a href="#focus" class="btn-secondary">Explore Focus Areas</a>
+        </div>
+      </div>
+
+      <section id="focus">
+        <h2>What We Build</h2>
+        <p class="section-lead">
+          Current development focuses on lightweight, well-crafted software built
+          from prototype to release with direct product ownership.
+        </p>
+        <div class="grid">
+          <div class="card">
+            <h3>Mobile Applications</h3>
+            <p>
+              Practical iOS and Android utility products designed around clarity,
+              fast onboarding, and everyday usability.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Mobile Games</h3>
+            <p>
+              Accessible, replayable mobile games combining responsive controls,
+              clean visual direction, and tight core gameplay loops.
+            </p>
+          </div>
+          <div class="card">
+            <h3>AI-Assisted Products</h3>
+            <p>
+              Modern developer workflows and responsible in-app automation powered
+              by reliable language-model APIs.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="about-box">
+          <div>
+            <h2>About snApps</h2>
+            <p class="section-lead" style="margin-bottom: 16px;">
+              Founded by Salih Naci Alioğlu, snApps operates as an independent
+              sole proprietorship focused on product design, web and mobile
+              engineering, and iterative game prototyping.
+            </p>
+            <p style="color: var(--muted); font-size: 0.96rem;">
+              Our goal is to ship straightforward software without unnecessary
+              complexity—serving users in Turkey, Europe, the United Kingdom, and
+              North America.
+            </p>
+          </div>
+          <div class="about-meta">
+            <div class="meta-row">
+              <span class="meta-label">Studio</span>
+              <span>snApps</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">Founder</span>
+              <span>Salih Naci Alioğlu</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">Location</span>
+              <span>Istanbul, Turkey</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">Domain</span>
+              <span>snappsdev.me</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">Status</span>
+              <span>In Development</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" style="border-bottom: none;">
+        <div class="contact-card">
+          <div>
+            <h2>Get in Touch</h2>
+            <p>
+              For partnerships, developer inquiries, or product updates, reach out
+              directly by email.
+            </p>
+          </div>
+          <a href="mailto:iletisim@snappsdev.me" class="btn-primary">iletisim@snappsdev.me</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; 2026 snApps. All rights reserved.</span>
+      <a href="mailto:iletisim@snappsdev.me">iletisim@snappsdev.me</a>
+    </div>
+  </footer>
+</body>
+</html>
